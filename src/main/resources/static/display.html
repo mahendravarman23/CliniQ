@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Waiting-Room Display — CliniQ</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body class="display-body">
+<header class="display-header">
+    <div class="container header-inner">
+        <div class="brand">
+            <span class="brand-badge" aria-hidden="true">+</span>
+            <div>
+                <h1 class="brand-title">CliniQ Waiting-Room Display</h1>
+                <p id="displaySubheading" class="brand-subtitle">Queue Numbers Only · Auto-updates every 2 seconds</p>
+            </div>
+        </div>
+        <div class="header-nav">
+            <span id="connectionStatus" class="connection-pill connection-live" role="status" aria-live="polite">
+                Connecting...
+            </span>
+            <button id="fullscreenBtn" class="btn btn-outline" type="button">Fullscreen</button>
+            <a class="btn btn-outline" href="/">Home</a>
+        </div>
+    </div>
+</header>
+
+<main class="container main-content">
+    <div id="staleBanner" class="alert alert-error" role="alert" hidden>
+        Connection lost — displayed numbers may be outdated. Retrying automatically...
+    </div>
+
+    <section id="displayGrid" class="display-grid" aria-label="Doctor Queue Boards">
+        <div class="empty-state">Loading live queue numbers...</div>
+    </section>
+</main>
+
+<footer class="site-footer display-footer">
+    <div class="container">
+        <span id="lastUpdatedLabel">Waiting for initial update...</span>
+    </div>
+</footer>
+
+<script src="/js/display.js"></script>
+</body>
+</html>

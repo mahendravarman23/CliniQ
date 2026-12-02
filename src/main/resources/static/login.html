@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Staff Sign-In — CliniQ</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+<header class="site-header">
+    <div class="container header-inner">
+        <div class="brand">
+            <span class="brand-badge" aria-hidden="true">+</span>
+            <div>
+                <h1 class="brand-title">CliniQ</h1>
+                <p class="brand-subtitle">Staff Portal — Front Desk &amp; Doctors</p>
+            </div>
+        </div>
+        <nav class="header-nav">
+            <a class="btn btn-outline" href="/">Home</a>
+            <a class="btn btn-outline" href="/display.html">Waiting Display</a>
+        </nav>
+    </div>
+</header>
+
+<main class="container main-content auth-main">
+    <section class="auth-card" aria-labelledby="loginHeading">
+        <h2 id="loginHeading">Staff Sign-In</h2>
+        <p class="auth-hint">Sign in with your assigned Front Desk or Doctor account. Your role is determined automatically.</p>
+
+        <div id="loginAlert" class="alert" role="alert" hidden></div>
+
+        <form id="loginForm" class="stack-form" novalidate>
+            <div class="form-group">
+                <label for="username">Username</label>
+                <input id="username" name="username" type="text" autocomplete="username" required maxlength="64" placeholder="Enter username">
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <div class="password-input-wrap">
+                    <input id="password" name="password" type="password" autocomplete="current-password" required maxlength="128" placeholder="Enter password">
+                    <button id="togglePasswordBtn" class="password-toggle-btn" type="button" aria-label="Show password" aria-pressed="false">
+                        <svg id="eyeOpenIcon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/>
+                            <circle cx="12" cy="12" r="3"/>
+                        </svg>
+                        <svg id="eyeClosedIcon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+                            <path d="M17.94 17.94A10.94 10.94 0 0 1 12 19c-7 0-11-7-11-7a21.8 21.8 0 0 1 5.06-5.94"/>
+                            <path d="M9.9 4.24A10.94 10.94 0 0 1 12 4c7 0 11 7 11 7a21.8 21.8 0 0 1-3.17 4.49"/>
+                            <path d="M14.12 14.12a3 3 0 1 1-4.24-4.24"/>
+                            <line x1="1" y1="1" x2="23" y2="23"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <button id="loginSubmitBtn" class="btn btn-primary btn-full" type="submit">Sign In</button>
+        </form>
+    </section>
+</main>
+
+<footer class="site-footer">
+    <div class="container">
+        <span>Authorized Clinic Staff Only · Protected by Role-Based Access Control</span>
+    </div>
+</footer>
+
+<script src="/js/api.js"></script>
+<script src="/js/login.js"></script>
+</body>
+</html>

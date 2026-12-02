@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Front Desk Dashboard — CliniQ</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+<header class="site-header">
+    <div class="container header-inner">
+        <div class="brand">
+            <span class="brand-badge" aria-hidden="true">+</span>
+            <div>
+                <h1 class="brand-title">CliniQ · Front Desk</h1>
+                <p id="staffIdentity" class="brand-subtitle">Loading staff session...</p>
+            </div>
+        </div>
+        <div class="header-nav">
+            <a class="btn btn-outline" href="/display.html" target="_blank" rel="noopener">Public Display</a>
+            <button id="logoutBtn" class="btn btn-outline" type="button">Logout</button>
+        </div>
+    </div>
+</header>
+
+<main class="container main-content">
+    <div class="dashboard-grid">
+        <section class="panel-card" aria-labelledby="registerHeading">
+            <div class="panel-header">
+                <h2 id="registerHeading">Register Patient</h2>
+            </div>
+
+            <div id="registerAlert" class="alert" role="alert" hidden></div>
+
+            <form id="registerForm" class="stack-form" novalidate>
+                <div class="form-group">
+                    <label for="patientName">Patient Name</label>
+                    <input id="patientName" name="patientName" type="text" required minlength="2" maxlength="120"
+                           placeholder="e.g., Arjun Kumar (fictional)">
+                </div>
+
+                <div class="form-group">
+                    <label for="age">Age (Years)</label>
+                    <input id="age" name="age" type="number" required min="0" max="120" placeholder="e.g., 34">
+                </div>
+
+                <div class="form-group">
+                    <label for="mobile">Mobile Number (10 digits)</label>
+                    <input id="mobile" name="mobile" type="tel" required pattern="[0-9]{10}" maxlength="10"
+                           placeholder="e.g., 9000012345">
+                </div>
+
+                <div class="form-group">
+                    <label for="doctorId">Assign Doctor</label>
+                    <select id="doctorId" name="doctorId" required>
+                        <option value="">Loading doctors...</option>
+                    </select>
+                </div>
+
+                <button id="registerSubmitBtn" class="btn btn-primary btn-full" type="submit">
+                    Register &amp; Issue Queue Number
+                </button>
+            </form>
+
+            <div id="issuedTicket" class="token-ticket" hidden aria-live="polite">
+                <div class="token-ticket-label">Issued Queue Number</div>
+                <div id="issuedQueueNumber" class="token-ticket-number">—</div>
+                <div id="issuedTicketMeta" class="token-ticket-meta"></div>
+            </div>
+        </section>
+
+        <section class="panel-card" aria-labelledby="todayListHeading">
+            <div class="panel-header">
+                <h2 id="todayListHeading">Today's Patient Queue (IST)</h2>
+                <div class="panel-controls">
+                    <select id="doctorFilter" class="compact-select" aria-label="Filter by doctor">
+                        <option value="">All Doctors</option>
+                    </select>
+                    <button id="refreshBtn" class="btn btn-outline" type="button">Refresh</button>
+                </div>
+            </div>
+
+            <div id="listAlert" class="alert" role="alert" hidden></div>
+            <div id="patientsEmpty" class="empty-state" hidden>No patients registered yet today.</div>
+
+            <div class="table-wrap" id="patientsTableWrap" hidden>
+                <table class="data-table">
+                    <thead>
+                    <tr>
+                        <th>Queue #</th>
+                        <th>Patient Name</th>
+                        <th>Age</th>
+                        <th>Mobile</th>
+                        <th>Doctor</th>
+                        <th>Status</th>
+                        <th>Registered</th>
+                        <th>Called</th>
+                        <th>Completed</th>
+                    </tr>
+                    </thead>
+                    <tbody id="patientsTableBody"></tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+</main>
+
+<script src="/js/api.js"></script>
+<script src="/js/front-desk.js"></script>
+</body>
+</html>

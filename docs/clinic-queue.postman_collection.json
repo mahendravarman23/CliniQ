@@ -1,0 +1,125 @@
+{
+  "info": {
+    "name": "CliniQ — Clinic Queue Management System",
+    "_postman_id": "a7f3c8a1-2c41-4e7a-9b88-clinicqueue01",
+    "description": "API collection for Clinic Queue Management System (Option A). Set baseUrl and supply runtime test passwords before executing.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080" },
+    { "key": "xsrfToken", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Public - Health Check",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/health"
+      }
+    },
+    {
+      "name": "Public - Waiting Room Display",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/public/display"
+      }
+    },
+    {
+      "name": "Auth - Get CSRF Token",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "const json = pm.response.json();",
+              "pm.collectionVariables.set('xsrfToken', json.token);"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/auth/csrf"
+      }
+    },
+    {
+      "name": "Auth - Login (Supply Password)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "X-XSRF-TOKEN", "value": "{{xsrfToken}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"username\": \"frontdesk1\",\n  \"password\": \"<ENTER_TEST_PASSWORD>\"\n}"
+        },
+        "url": "{{baseUrl}}/api/auth/login"
+      }
+    },
+    {
+      "name": "Front Desk - List Doctors",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/front-desk/doctors"
+      }
+    },
+    {
+      "name": "Front Desk - Register Patient",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "X-XSRF-TOKEN", "value": "{{xsrfToken}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"patientName\": \"Asha Test\",\n  \"age\": 28,\n  \"mobile\": \"9000012345\",\n  \"doctorId\": 1\n}"
+        },
+        "url": "{{baseUrl}}/api/front-desk/patients"
+      }
+    },
+    {
+      "name": "Front Desk - Today's Patients",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/front-desk/patients/today"
+      }
+    },
+    {
+      "name": "Doctor - View Own Queue",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/doctor/queue"
+      }
+    },
+    {
+      "name": "Doctor - Call Next",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "X-XSRF-TOKEN", "value": "{{xsrfToken}}" }
+        ],
+        "url": "{{baseUrl}}/api/doctor/call-next"
+      }
+    },
+    {
+      "name": "Doctor - Mark Done",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "X-XSRF-TOKEN", "value": "{{xsrfToken}}" }
+        ],
+        "url": "{{baseUrl}}/api/doctor/done"
+      }
+    },
+    {
+      "name": "Security Test - Cross-Doctor Access Refusal (Expect 403)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/doctor/queue?doctorId=2"
+      }
+    }
+  ]
+}

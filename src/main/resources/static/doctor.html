@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doctor Dashboard — CliniQ</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+<header class="site-header">
+    <div class="container header-inner">
+        <div class="brand">
+            <span class="brand-badge" aria-hidden="true">+</span>
+            <div>
+                <h1 class="brand-title">CliniQ · Doctor Queue</h1>
+                <p id="doctorIdentity" class="brand-subtitle">Loading doctor profile...</p>
+            </div>
+        </div>
+        <div class="header-nav">
+            <a class="btn btn-outline" href="/display.html" target="_blank" rel="noopener">Public Display</a>
+            <button id="refreshQueueBtn" class="btn btn-outline" type="button">Refresh</button>
+            <button id="logoutBtn" class="btn btn-outline" type="button">Logout</button>
+        </div>
+    </div>
+</header>
+
+<main class="container main-content doctor-stack">
+    <div id="doctorAlert" class="alert" role="alert" hidden></div>
+
+    <section class="current-patient-card" aria-labelledby="currentPatientHeading">
+        <div class="current-queue-pill" id="currentQueueNumber">—</div>
+        <div class="current-patient-meta">
+            <div class="card-tag">Current Consultation</div>
+            <h2 id="currentPatientHeading">No patient currently being seen</h2>
+            <p id="currentPatientDetails" class="meta-line">Press Call Next to invite the next waiting patient.</p>
+        </div>
+        <div class="doctor-actions">
+            <button id="callNextBtn" class="btn btn-primary" type="button">Call Next</button>
+            <button id="doneBtn" class="btn btn-success" type="button">Done</button>
+        </div>
+    </section>
+
+    <section class="panel-card" aria-labelledby="waitingQueueHeading">
+        <div class="panel-header">
+            <h2 id="waitingQueueHeading">Waiting Queue (FIFO Order)</h2>
+            <span id="waitingCountBadge" class="status-badge status-waiting">0 waiting</span>
+        </div>
+
+        <div id="waitingEmpty" class="empty-state" hidden>No patients currently waiting in your queue.</div>
+
+        <div class="table-wrap" id="waitingTableWrap" hidden>
+            <table class="data-table">
+                <thead>
+                <tr>
+                    <th>Queue #</th>
+                    <th>Patient Name</th>
+                    <th>Age</th>
+                    <th>Mobile</th>
+                    <th>Registered (IST)</th>
+                </tr>
+                </thead>
+                <tbody id="waitingTableBody"></tbody>
+            </table>
+        </div>
+    </section>
+
+    <section class="panel-card" aria-labelledby="completedTodayHeading">
+        <div class="panel-header">
+            <h2 id="completedTodayHeading">Today's Patient History &amp; Timestamps</h2>
+            <span id="completedCountBadge" class="status-badge status-completed">0 completed</span>
+        </div>
+
+        <div id="historyEmpty" class="empty-state" hidden>No patient records assigned to you yet today.</div>
+
+        <div class="table-wrap" id="historyTableWrap" hidden>
+            <table class="data-table">
+                <thead>
+                <tr>
+                    <th>Queue #</th>
+                    <th>Patient Name</th>
+                    <th>Age</th>
+                    <th>Mobile</th>
+                    <th>Status</th>
+                    <th>Registered</th>
+                    <th>Called</th>
+                    <th>Completed</th>
+                </tr>
+                </thead>
+                <tbody id="historyTableBody"></tbody>
+            </table>
+        </div>
+    </section>
+</main>
+
+<script src="/js/api.js"></script>
+<script src="/js/doctor.js"></script>
+</body>
+</html>
